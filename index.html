@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARS · Plataforma Integral de Éxito Estudiantil</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">🚀</span> MARS
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#evaluar">Predictor IA</a>
+        <a href="#herramientas" class="btn btn-gradient">Zona de Estudio ✨</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO VIBRANTE -->
+  <section id="inicio" class="hero">
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">IA Educativa + Rendimiento Académico</span>
+        <h1>Detectamos el riesgo académico y guiamos tu meta estudiantil</h1>
+        <p>Evalúa tu progreso por curso en escala del 0 al 20, consulta nuestro modelo de Machine Learning y organiza tus sesiones de estudio.</p>
+        <div class="hero-actions">
+          <a href="#evaluar" class="btn btn-primary">Evaluar riesgo ahora</a>
+          <a href="#herramientas" class="btn btn-glass">Abrir Herramientas Estudiantiles</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta visual dinámica -->
+      <div class="hero-visual">
+        <div class="mockup-card float-anim">
+          <div class="mockup-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="mockup-title">Diagnóstico por Curso</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-row">
+              <span>Curso:</span>
+              <strong>Estadística Aplicada</strong>
+            </div>
+            <div class="mockup-row">
+              <span>Nota actual → Meta:</span>
+              <strong>12.0 → 19.0 / 20</strong>
+            </div>
+            <hr>
+            <div class="risk-result">
+              <span>Riesgo de meta:</span>
+              <span class="risk-tag high">Alto (+7.0 pts)</span>
+            </div>
+            <div class="mockup-action">
+              ✨ Plan intensivo + 4 Pomodoros diarios
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS COLORIDOS -->
+  <section id="beneficios" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Un enfoque 360° contra la deserción</h2>
+        <p>Combinamos diagnóstico temprano por asignatura, analítica predictiva y herramientas prácticas para el día a día.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="feature-card card-blue">
+          <div class="icon-box">📊</div>
+          <h3>Escala Vigesimal (0–20)</h3>
+          <p>Mide tu avance real curso por curso (nota actual vs. nota meta) sin conversiones confusas.</p>
+        </div>
+
+        <div class="feature-card card-purple">
+          <div class="icon-box">🌳</div>
+          <h3>Modelo Predictivo ML</h3>
+          <p>Árbol de decisión entrenado con 4,424 casos históricos integrado directamente en la plataforma.</p>
+        </div>
+
+        <div class="feature-card card-teal">
+          <div class="icon-box">🎯</div>
+          <h3>Espacio de Estudio Activo</h3>
+          <p>Pomodoro, pizarra digital y calendario interactivo conectados con tus cursos en riesgo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DUAL: ASESOR IA (0-20) + MODELO STREAMLIT -->
+  <section id="evaluar" class="section bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-alt">Diagnóstico Inteligente</span>
+        <h2>Evaluador de Riesgo y Asesor Académico IA</h2>
+        <p>Elige entre evaluar tu nota por curso (0–20) o utilizar el modelo institucional de Machine Learning.</p>
+      </div>
+
+      <!-- BOTONES PARA CAMBIAR ENTRE 0-20 Y STREAMLIT -->
+      <div class="tabs-nav" style="margin-bottom: 32px;">
+        <button type="button" class="tab-btn pred-tab active" data-pred="local">📊 Asesor por Curso (0–20)</button>
+        <button type="button" class="tab-btn pred-tab" data-pred="streamlit">🌳 Modelo Árbol de Decisión (Streamlit)</button>
+      </div>
+
+      <!-- MODO 1: ASESOR POR CURSO (ESCALA 0 - 20) -->
+      <div class="advisor-grid" id="panel-local">
+        <div class="advisor-card">
+          <h3>📝 Datos de tu asignatura</h3>
+          <form id="course-advisor-form" class="advisor-form">
+            <div class="form-group">
+              <label for="course-name">Nombre del curso</label>
+              <input type="text" id="course-name" placeholder="Ej. Estadística, Cálculo I, Física..." required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="current-grade">Nota actual (0 - 20)</label>
+                <input type="number" id="current-grade" min="0" max="20" step="0.5" placeholder="Ej. 12" required>
+              </div>
+
+              <div class="form-group">
+                <label for="target-grade">Nota meta (0 - 20)</label>
+                <input type="number" id="target-grade" min="0" max="20" step="0.5" placeholder="Ej. 19" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="course-stage">Momento del ciclo académico</label>
+              <select id="course-stage">
+                <option value="inicio">Inicio de ciclo (primeras evaluaciones)</option>
+                <option value="parcial">Mitad de ciclo (post-parciales)</option>
+                <option value="final">Recta final (antes de exámenes finales)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Analizar riesgo y recibir asesoría IA ✨</button>
+          </form>
+
+          <div class="evaluated-courses-box">
+            <h4>Tus cursos evaluados</h4>
+            <ul id="evaluated-list" class="evaluated-list">
+              <li class="empty-msg">Aún no has evaluado ningún curso.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel de Respuesta de la IA -->
+        <div class="advisor-result-card" id="advisor-result-panel">
+          <div class="result-placeholder" id="result-placeholder">
+            <div class="ai-avatar">🤖</div>
+            <h3>Tu Asesor Académico IA está listo</h3>
+            <p>Completa los datos de tu curso a la izquierda (por ejemplo: <strong>Estadística</strong>, nota actual <strong>12</strong> y meta <strong>19</strong>) para calcular tu riesgo y recibir consejos de estudio.</p>
+          </div>
+
+          <div class="result-content hidden" id="result-content">
+            <div class="result-top">
+              <div>
+                <span class="result-course-label">Análisis del curso</span>
+                <h3 id="res-course-title">Estadística</h3>
+              </div>
+              <span class="risk-badge" id="res-risk-badge">Riesgo Alto</span>
+            </div>
+
+            <div class="grade-progress-box">
+              <div class="grade-labels">
+                <span>Actual: <strong id="res-current">12</strong>/20</span>
+                <span>Brecha: <strong id="res-gap">+7.0 pts</strong></span>
+                <span>Meta: <strong id="res-target">19</strong>/20</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar-current" id="bar-current" style="width: 60%;"></div>
+                <div class="progress-marker-target" id="marker-target" style="left: 95%;" title="Meta"></div>
+              </div>
+              <div class="scale-ticks">
+                <span>0</span><span>5</span><span>11 (Aprob.)</span><span>15</span><span>20</span>
+              </div>
+            </div>
+
+            <div class="ai-advice-box">
+              <h4>💡 Diagnóstico y Recomendación IA</h4>
+              <p id="res-advice-text"></p>
+              <ul class="ai-action-steps" id="res-action-steps"></ul>
+            </div>
+
+            <div class="result-quick-actions">
+              <button type="button" class="btn btn-gradient btn-sm" id="btn-schedule-course">📅 Agendar repaso en Calendario</button>
+              <a href="#herramientas" class="btn btn-outline btn-sm">⏱️ Ir a Pomodoro</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO 2: TU STREAMLIT YA CONECTADO -->
+      <div id="panel-streamlit" class="hidden">
+        <div class="info-banner" style="justify-content: space-between; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span>💤</span>
+            <div>
+              <strong>¿La aplicación está en reposo?</strong> Ábrela en una pestaña nueva para activarla y luego recarga esta página.
+            </div>
+          </div>
+          <a href="https://streamlit.app" target="_blank" class="btn btn-primary btn-sm">Despertar App ↗</a>
+        </div>
+        <div class="iframe-wrapper">
+          <iframe src="https://streamlit.app" title="Modelo Predictivo MARS" loading="lazy"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ZONA DE ESTUDIO INTERACTIVA (TABS) -->
+  <section id="herramientas" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-alt">Recursos para el Estudiante</span>
+        <h2>Zona de Productividad y Estudio</h2>
+        <p>Herramientas interactivas diseñadas para mantener el enfoque y organizar las sesiones académicas.</p>
+      </div>
+
+      <div class="tabs-nav">
+        <button type="button" class="tab-btn tool-tab active" data-tab="pomodoro">⏱️ Método Pomodoro</button>
+        <button type="button" class="tab-btn tool-tab" data-tab="pizarra">🎨 Pizarra Creativa</button>
+        <button type="button" class="tab-btn tool-tab" data-tab="calendario">📅 Sesiones de Estudio</button>
+      </div>
+
+      <!-- PESTAÑA 1: POMODORO -->
+      <div class="tab-content active" id="pomodoro">
+        <div class="pomodoro-box">
+          <div class="pomo-modes">
+            <button type="button" class="mode-btn active" data-time="25">Enfoque (25m)</button>
+            <button type="button" class="mode-btn" data-time="5">Descanso Corto (5m)</button>
+            <button type="button" class="mode-btn" data-time="15">Descanso Largo (15m)</button>
+          </div>
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="pomo-controls">
+            <button type="button" class="btn btn-primary" id="start-btn">▶ Iniciar</button>
+            <button type="button" class="btn btn-warning" id="pause-btn">⏸ Pausar</button>
+            <button type="button" class="btn btn-outline" id="reset-btn">🔄 Reiniciar</button>
+          </div>
+          <p class="pomo-tip" id="pomo-status">Listo para comenzar tu sesión de concentración.</p>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: PIZARRA -->
+      <div class="tab-content" id="pizarra">
+        <div class="board-wrapper">
+          <div class="board-toolbar">
+            <div class="tool-group">
+              <label>Color:</label>
+              <button type="button" class="color-swatch active" style="background:#1E293B;" data-color="#1E293B"></button>
+              <button type="button" class="color-swatch" style="background:#EF4444;" data-color="#EF4444"></button>
+              <button type="button" class="color-swatch" style="background:#3B82F6;" data-color="#3B82F6"></button>
+              <button type="button" class="color-swatch" style="background:#10B981;" data-color="#10B981"></button>
+              <button type="button" class="color-swatch" style="background:#8B5CF6;" data-color="#8B5CF6"></button>
+            </div>
+            <div class="tool-group">
+              <label>Herramienta:</label>
+              <button type="button" class="tool-btn active" id="tool-pencil">✏️ Lápiz</button>
+              <button type="button" class="tool-btn" id="tool-brush">🖌️ Pincel</button>
+              <button type="button" class="tool-btn" id="tool-eraser">🧽 Borrador</button>
+            </div>
+            <button type="button" class="btn btn-danger-sm" id="clear-board">🗑️ Limpiar todo</button>
+          </div>
+          <canvas id="drawing-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: CALENDARIO -->
+      <div class="tab-content" id="calendario">
+        <div class="calendar-layout">
+          <div class="calendar-card">
+            <div class="cal-header">
+              <button type="button" id="prev-month" class="cal-nav">◀</button>
+              <h3 id="month-year">Noviembre 2026</h3>
+              <button type="button" id="next-month" class="cal-nav">▶</button>
+            </div>
+            <div class="cal-weekdays">
+              <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+          </div>
+
+          <div class="sessions-card">
+            <h3 id="selected-date-title">Sesiones para hoy</h3>
+            <form id="session-form" class="session-form">
+              <input type="text" id="session-topic" placeholder="Ej. Repaso de Estadística" required>
+              <input type="time" id="session-time" required>
+              <button type="submit" class="btn btn-primary">+ Agendar</button>
+            </form>
+            <ul class="session-list" id="session-list"></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>MARS · Laboratorio Digital II, UPC</strong>
+        <p>Asesor académico inteligente y herramientas de productividad estudiantil.</p>
+      </div>
+      <div>© 2026 MARS. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
